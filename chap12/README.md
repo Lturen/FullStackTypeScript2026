@@ -45,3 +45,8 @@ Pysäytä ensin Dockerin `frontend`-kontti, jotta portti 5173 on vapaa.
 - Access token on vain muistissa ja refresh token httpOnly-evästeessä.
 - Refresh-pyyntöjä on käynnissä vain yksi kerrallaan, koska saman refresh tokenin
   uudelleenkäyttö mitätöi kaikki käyttäjän istunnot.
+
+  Vastaan Villen kysymyksiin:
+
+  React front ja express api yhdistettiin siten että react lähettää http pyynnön selaimen omalla fetch pyynnöllä, pyyntö on json muotoa joka sisältää headerin sekä pyynnön. Pyyntö ohjautuu itse tehtyyn api.ts tiedostoon, jossa on pyynnöille omat middlewarensa.
+  Middleware lukee pyynnön ja prisma kääntää kyselyn sql syntaksiin, tietokannasta haetaan postaus ja data palaa samaareittiä takaisin. Middlewaren next funktio sitten ohjaa pyynnön eteenpäin, tai palauttaa sen takaisin.
